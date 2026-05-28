@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Control de Calidad del Aire</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@exampleuser/water.css@2/out/water.css">
+    <style>
+        .pantalla-consola {
+            background-color: #1e1e1e;
+            color: #39ff14;
+            padding: 15px;
+            border-radius: 6px;
+            font-family: 'Courier New', Courier, monospace;
+            white-space: pre-wrap;
+            max-height: 350px;
+            overflow-y: auto;
+            box-shadow: inset 0 0 10px #000;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Panel de Analítica: Calidad del Aire 🌬️</h1>
+    <p>Ejecuta los módulos del pipeline paso a paso desde esta interfaz.</p>
+
+    <hr>
+
+    <h2>Fase 1: Preprocesado de Datos</h2>
+    <p>Este bloque ejecutará de forma secuencial la lectura de los CSVs mensuales, la limpieza de rangos lógicos y la imputación por interpolación.</p>
+
+    <form action="/ejecutar_preprocesado" method="POST">
+        <button type="submit" style="background-color: #2ea44f; color: white; font-weight: bold;">
+            ⚡ Correr Preprocesado Completo
+        </button>
+    </form>
+
+    {% if logs %}
+        <h3>Salida del Sistema:</h3>
+        <div class="pantalla-consola">
+            {% for linea in logs %}
+{{ linea }}
+            {% endfor %}
+        </div>
+    {% endif %}
+
+</body>
+</html>
